@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter","sanserif";
+}
+body{
+    background-color: #f4f4f9;
+    color: #333;
+    line-height: 2;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    /* color: darkgreen; */
+    font-size:2.5rem;
+    padding: 10px;
+    font-style: italic;
+    letter-spacing: 1.5px;
+    background: linear-gradient(135deg,#3498db,#e74c3c);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* color:transparent; */
+}
+#search-box {
+   
+    width: 50%;
+    margin: 20px auto;
+     border: 2px  solid #3498db;
+    border-radius: 25px;
+    position: relative;
+    /* overflow: hidden; */
+}
+
+@media(max-width: 576px) {
+    #search-box {
+        width: 90%;
+    }
+}
+#search {
+    
+    width: 100%;
+    border-radius: 25px;
+    padding: 12px;
+    border: none;
+    font-size: 1.1em;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#search:focus {
+    border-color: #e74c3c;
+    box-shadow: 0 0 10px rgba(167, 46, 46, 0.5);
+}
+#search-btn {
+    position: absolute;
+  
+    padding: 10px 30px;
+    right: 2px;
+    top: 2px;
+    font-size: 1.1em;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 25px;
+    transition: background-color 0.3s ease transform 0.2s ease;
+}
+#search-btn:focus {
+    background-color: #e74c3c;
+    transform: scale(1.05);
+}
+#meal-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+}
+#meal{
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.3s  ease-in-out box-shadow 0.3s  ease-in-out transform 0.3s ease-in-out; 
+}
+#meal:hover {
+    transform: translateY(-10px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+#meal img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s  ease-in-out;
+}
+#meal h3 {
+    padding: 10px;
+    text-align: center;
+    color: black;
+    font-weight: 500;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+#loading-text{
+    text-align: center;
+    font-size: 1.5em;
+    color: #3498db;
+}
+.modal{
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    overflow-y: auto;
+    
+}
+.modal-content{
+    position: relative;
+    background-color: white;
+    max-width: 600px;
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    animation: slideIN 0.5s ease-out;
+}
+@keyframes slideIN {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: #e74c3c;
+    transition: color 0.3s ease;
+}
+.close-btn:hover {
+    color: #c0392b;
+}
+#meal-details h3 {
+    margin-bottom: 10px;
+    color: #3498db;
+    font-weight: 500;
+    font-size: 1.5em;
+}
+#meal-details img {
+    width: 100%;
+    border-radius: 5px;
+    max-height: 300px;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+#meal-details p{
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: #34495e;
+}
+
+#meal-details a{
+    display: inline-block;
+    background-color: #3498db;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: white;
+    border-radius: 25px;
+    transition: background-color 0.3 ease;
+}
+
+#meal-details a:hover {
+    background-color: #e74c3c;
+}
+#meal-loading{
+    text-align: center;
+    font-size: 1.2em;
+    color: #7f8c8d;
+}
